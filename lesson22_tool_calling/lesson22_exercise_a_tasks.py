@@ -91,7 +91,7 @@ def run_tool(store: TaskStore, name: str, arguments: str) -> str:
 
 def make_tool(name: str, description: str, args_model: type[BaseModel]) -> FunctionToolParam:
     parameters: dict[str, object] = args_model.model_json_schema()
-    parameters["additionalProperties"] = False  # strict mode needs this, model_json_schema() doesn't add it
+    parameters["additionalProperties"] = False
     return {
         "type": "function",
         "name": name,

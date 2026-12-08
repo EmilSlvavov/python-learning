@@ -17,7 +17,11 @@ def make_client(env_file: Path) -> OpenAI:
 
 
 def ask(client: OpenAI, question: str, instructions: str) -> Response:
-    return client.responses.create(model=MODEL, instructions=instructions, input=question, max_output_tokens=200)
+    return client.responses.create(
+        model=MODEL,
+        instructions=instructions,
+        input=question,
+        max_output_tokens=200)
 
 
 def format_usage(response: Response) -> str:

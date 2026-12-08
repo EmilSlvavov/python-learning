@@ -5,7 +5,13 @@ from typing import Callable
 import openai
 from dotenv import load_dotenv
 from lesson21_exercise_a_costs import UsageTracker, format_usd  # pyright: ignore[reportImplicitRelativeImport]
-from openai import APIConnectionError, InternalServerError, OpenAI, OpenAIError, RateLimitError
+from openai import (
+    APIConnectionError,
+    InternalServerError,
+    OpenAI,
+    OpenAIError,
+    RateLimitError,
+)
 
 MODEL = "gpt-4.1-mini"
 ENV_FILE = Path(__file__).parent.parent / ".env"

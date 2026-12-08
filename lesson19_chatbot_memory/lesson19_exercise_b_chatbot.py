@@ -18,7 +18,11 @@ def make_client(env_file: Path) -> OpenAI:
 
 def ask(client : OpenAI, memory: ChatMemory, text: str) -> Response:
     memory.add("user", text)
-    response = client.responses.create(model=MODEL ,instructions=INSTRUCTIONS, input=memory.to_input(), max_output_tokens=300)
+    response = client.responses.create(
+        model=MODEL, 
+        instructions=INSTRUCTIONS, 
+        input=memory.to_input(), 
+        max_output_tokens=300)
     memory.add("assistant", response.output_text)
     return response
 

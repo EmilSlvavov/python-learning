@@ -1,15 +1,15 @@
 from pathlib import Path
 from textwrap import dedent
 
-from dotenv import load_dotenv
 import openai
+from dotenv import load_dotenv
 from lesson20_exercise_a_models import (  # pyright: ignore[reportImplicitRelativeImport]
     MeetingNotes,
     count_by_priority,
     format_notes,
     unassigned,
 )
-from openai import OpenAI, OpenAIError
+from openai import OpenAI
 from pydantic import ValidationError
 
 MODEL = "gpt-4.1-mini"
