@@ -10,3 +10,6 @@ __pycache__/
 
 # chat history
 chat_history.json
+
+#embedding history
+index.json
