@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 import openai
 
-from lesson23_exercise_a_vectors import Vector, top_k  # pyright: ignore[reportImplicitRelativeImport]
+from lesson23_exercise_a_vectors import Vector, top_k
 from openai import OpenAI
 from pydantic import BaseModel, ValidationError
 

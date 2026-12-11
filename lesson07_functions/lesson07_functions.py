@@ -3,6 +3,8 @@
 # Lines that would crash on purpose are commented out with ❌ so the file runs top to bottom.
 # Section 9 asks for input when you run the file.
 
+from typing import Any    # "Any" = "could be any type". Only for the type checker, used at the end.
+
 
 # ============================================================
 # 1. Defining and calling a function
@@ -246,14 +248,14 @@ order("Alex", "pizza", "cola", address="Main St 1", paid=True)
 # Items: ('pizza', 'cola')
 # Details: {'address': 'Main St 1', 'paid': True}
 
-# The reverse: * and ** when CALLING a function unpack a list / dict into arguments
+# The reverse: * and ** when CALLING a function unpack a list / tuple / dict into arguments
 def make_profile(name, age, city="Unknown"):
     return f"{name}, {age}, from {city}"
 
-values = ["Alex", 25]
+values = ("Alex", 25)                  # a tuple (Lesson 4); a list works the same way
 print(make_profile(*values))           # same as make_profile("Alex", 25)
 
-settings = {"name": "Sam", "age": 31, "city": "Plovdiv"}
+settings: dict[str, Any] = {"name": "Sam", "age": 31, "city": "Plovdiv"}
 print(make_profile(**settings))        # same as make_profile(name="Sam", age=31, city="Plovdiv")
 
 # Why this matters for OpenAI: you can keep request settings in a dictionary

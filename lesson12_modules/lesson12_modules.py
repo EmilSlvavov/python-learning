@@ -3,6 +3,10 @@
 # Lines that would crash on purpose are commented out with ❌ so the file runs top to bottom.
 # Terminal commands (pip, venv) are shown as comments: run them in PyCharm's Terminal, not here.
 # This file imports lesson12_shapes.py and the lesson12_package folder next to it.
+#
+# The next line only changes what the type checker (basedpyright) reports in this file. Python ignores it.
+# Importing a file from the same folder works when you run this file directly, but basedpyright warns about it.
+# pyright: reportImplicitRelativeImport=false
 
 
 # ============================================================

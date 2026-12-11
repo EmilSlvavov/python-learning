@@ -6,6 +6,7 @@
 # open-meteo.com (real weather).
 
 from dataclasses import dataclass
+from typing import Any    # "Any" = "could be any type". Only for the type checker, for JSON data.
 
 import requests
 
@@ -75,7 +76,7 @@ except requests.HTTPError as e:
     print(f"HTTP error: {e}")            # HTTP error: 404 Client Error: Not Found for url: ...
 
 # The usual pattern inside a function:
-def get_user(user_id: int) -> dict:
+def get_user(user_id: int) -> dict[str, Any]:    # string keys, any type of value
     response = requests.get(f"https://jsonplaceholder.typicode.com/users/{user_id}", timeout=10)
     response.raise_for_status()          # stop here if it failed
     return response.json()               # only reached on success
@@ -191,7 +192,7 @@ class Post:
     title: str
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Post":
+    def from_dict(cls, data: dict[str, Any]) -> "Post":
         return cls(data["id"], data["title"])
 
 

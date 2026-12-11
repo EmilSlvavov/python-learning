@@ -194,7 +194,7 @@ class Person:
     def age(self, value: int) -> None:   # runs on every "person.age = ..."
         if value < 0:
             raise ValueError("Age cannot be negative")
-        self._age = value
+        self._age = value                # pyright: ignore[reportUninitializedInstanceVariable]  (set via __init__ above)
 
 
 p = Person("Ana", 28)
@@ -334,7 +334,7 @@ class User:
     email: str
 
     @classmethod
-    def from_dict(cls, data: dict) -> "User":    # cls is the class itself (here: User)
+    def from_dict(cls, data: dict[str, str]) -> "User":    # cls is the class itself (here: User)
         return cls(data["name"], data["email"])
 
     @staticmethod

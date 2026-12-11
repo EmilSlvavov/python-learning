@@ -1,4 +1,5 @@
 {
   "venvPath": ".",
-  "venv": ".venv"
+  "venv": ".venv",
+  "extraPaths": ["lesson21_tokens_costs", "lesson23_embeddings", "lesson24_chunking", "lesson25_rag_by_hand"]
 }

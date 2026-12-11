@@ -53,12 +53,12 @@ print(os.getenv("LESSON_MODE"))     # demo
 os.environ["MAX_RETRIES"] = "3"
 os.environ["DEBUG"] = "false"
 
-retries = os.getenv("MAX_RETRIES")
+retries = os.getenv("MAX_RETRIES", "0")   # "0" is the default if it is not set, so never None
 print(type(retries), retries)        # <class 'str'> 3
 print(int(retries) + 1)              # 4   <- convert it yourself
 
 print(bool(os.getenv("DEBUG")))      # True  ❗ any non-empty string is truthy, even "false"
-print(os.getenv("DEBUG").lower() in {"true", "1", "yes", "on"})   # False  <- the correct way
+print(os.getenv("DEBUG", "").lower() in {"true", "1", "yes", "on"})   # False  <- the correct way
 
 
 # ============================================================

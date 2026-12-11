@@ -72,7 +72,9 @@ def safe_divide(a: float, b: float) -> float | None:
 
 print(safe_divide(10, 2))      # 5.0
 print(safe_divide(10, 0))      # Cannot divide by zero. / None
-print(safe_divide(10, "x"))    # Both values must be numbers. / None
+print(safe_divide(10, "x"))    # pyright: ignore[reportArgumentType]
+# Both values must be numbers. / None
+# (The "pyright: ignore" comment is there because passing text is a mistake on purpose.)
 
 # Several error types handled the same way
 data = {"a": [1, 2]}

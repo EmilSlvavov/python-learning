@@ -3,6 +3,7 @@
 # Section 6 asks for input when you run the file.
 
 import random
+from typing import Any    # "Any" = "could be any type". Only for the type checker, used in section 8.
 
 
 # ============================================================
@@ -147,7 +148,7 @@ print(f"{count} even numbers")     # 3 even numbers
 # 8. Data-driven programs: content lives in data, not in code
 # ============================================================
 
-QUESTIONS = [
+QUESTIONS: list[dict[str, Any]] = [      # a list of dictionaries: string keys, any type of value
     {
         "question": "What is the capital of France?",
         "options": ["Paris", "Berlin", "Rome", "Madrid"],
