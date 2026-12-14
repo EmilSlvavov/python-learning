@@ -13,3 +13,6 @@ chat_history.json
 
 #embedding history
 index.json
+
+#embdded info db
+chroma_db/
