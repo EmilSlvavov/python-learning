@@ -3,7 +3,7 @@ from pathlib import Path
 import openai
 from dotenv import load_dotenv
 from lesson23_exercise_a_vectors import Vector, top_k
-from lesson23_exercise_b_search import embed_texts
+from lesson23_exercise_b_search import QUERY_PREFIX, embed_texts
 from lesson24_exercise_a_chunking import chunk_text
 from openai import OpenAI
 from pydantic import BaseModel
@@ -36,7 +36,7 @@ def search(client: OpenAI, query: str, chunks: list[Chunk], vectors: list[Vector
     if not chunks:
         return []
     texts = [query]
-    embedded = embed_texts(client, texts)
+    embedded = embed_texts(client, texts, QUERY_PREFIX)
     results = top_k(embedded[0][0], vectors, k)
     return [(score, chunks[index]) for index, score in results]
 

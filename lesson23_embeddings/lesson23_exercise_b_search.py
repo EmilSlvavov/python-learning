@@ -9,7 +9,10 @@ from pydantic import BaseModel, ValidationError
 
 ENV_FILE = Path(__file__).parent.parent / ".env"
 INDEX_FILE = Path(__file__).parent / "index.json"
-EMBED_MODEL = "text-embedding-3-small"
+EMBED_MODEL = "nomic-embed-text"
+EMBED_CLIENT = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+DOC_PREFIX = "search_document: "
+QUERY_PREFIX = "search_query: "
 DOCS: list[str] = [
     "Tuples are immutable: they cannot be changed after they are created.",
     "Lists are mutable: you can add, remove and replace items.",
@@ -34,10 +37,10 @@ class IndexFile(BaseModel):
     entries: list[Entry]
 
 
-def embed_texts(client: OpenAI, texts: list[str]) -> tuple[list[Vector], int]:
+def embed_texts(_client: OpenAI, texts: list[str], prefix: str = DOC_PREFIX) -> tuple[list[Vector], int]:
     if not texts:
         return ([], 0)
-    embedded = client.embeddings.create(model= EMBED_MODEL, input=texts)
+    embedded = EMBED_CLIENT.embeddings.create(model= EMBED_MODEL, input=[prefix + text for text in texts])
     embeddings: list[Vector] = [embedding.embedding for embedding in embedded.data]
     return (embeddings, embedded.usage.prompt_tokens)
 
@@ -69,7 +72,7 @@ class SemanticIndex:
         if not self.entries:
             return []
         texts = [query]
-        embedded = embed_texts(client, texts)
+        embedded = embed_texts(client, texts, QUERY_PREFIX)
         results = top_k(embedded[0][0], [entry.vector for entry in self.entries], k)
         return [(score, self.entries[index].text) for index, score in results]
 

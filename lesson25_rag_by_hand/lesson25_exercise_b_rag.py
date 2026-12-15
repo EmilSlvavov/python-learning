@@ -25,7 +25,7 @@ from pydantic import BaseModel
 
 MODEL = "gpt-4.1-mini"
 K = 3
-MIN_SCORE = 0.25
+MIN_SCORE = 0.65
 RULES = """You answer questions about the user's documents.
 Use only the text inside the <context> tags.
 If the context does not contain the answer, reply with exactly: I don't know based on the documents.

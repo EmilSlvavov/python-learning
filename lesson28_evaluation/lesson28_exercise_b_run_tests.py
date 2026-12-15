@@ -2,7 +2,7 @@ from pathlib import Path
 
 import openai
 from dotenv import load_dotenv
-from lesson23_exercise_b_search import embed_texts
+from lesson23_exercise_b_search import QUERY_PREFIX, embed_texts
 from lesson24_exercise_b_doc_search import ENV_FILE, MAX_CHARS
 from lesson25_exercise_a_prompt import unique_sources
 from lesson25_exercise_b_rag import K
@@ -31,7 +31,7 @@ TEST_FILE = Path(__file__).parent / "test_set.json"
 
 
 def run_case(client: OpenAI, store: ChunkStore, case: TestCase) -> CaseResult:
-    vectors, _tokens = embed_texts(client, [case.question])
+    vectors, _tokens = embed_texts(client, [case.question], QUERY_PREFIX)
     found = store.search(vectors[0], K)
     hit = retrieval_hit(case, unique_sources(found))
     answer = ask(client, store, case.question)

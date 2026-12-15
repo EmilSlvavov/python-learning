@@ -3,7 +3,7 @@ from pathlib import Path
 import openai
 from dotenv import load_dotenv
 from lesson21_exercise_a_costs import cost_usd, format_usd
-from lesson23_exercise_b_search import EMBED_MODEL, embed_texts
+from lesson23_exercise_b_search import EMBED_MODEL, QUERY_PREFIX, embed_texts
 from lesson24_exercise_b_doc_search import DOCS_DIR, ENV_FILE
 from lesson25_exercise_a_prompt import (
     NO_ANSWER,
@@ -28,7 +28,7 @@ def sync(client: OpenAI, store: ChunkStore, folder: Path) -> tuple[int, int]:
 
 
 def ask(client: OpenAI, store: ChunkStore, question: str) -> Answer:
-    question_embed = embed_texts(client, [question])
+    question_embed = embed_texts(client, [question], QUERY_PREFIX)
     result = store.search(question_embed[0][0], K)
     filtered = filter_results(result, MIN_SCORE)
     if not filtered:
