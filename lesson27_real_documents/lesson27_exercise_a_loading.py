@@ -1,7 +1,44 @@
 from pathlib import Path
+from textwrap import dedent
 
-from lesson24_exercise_b_doc_search import Chunk, make_chunks, OVERLAP_WORDS
+from lesson23_exercise_b_search import EMBED_CLIENT
+from lesson24_exercise_b_doc_search import OVERLAP_WORDS, Chunk, make_chunks
 from pypdf import PdfReader
+
+CONTEXT_MODEL = "llama3.2:3b"
+CONTEXT_RULES = dedent("""\
+    You get a page inside <page> tags and chunk inside <chunk> tags.
+    Write ONE short sentence saying what the chunk is about and where it sits in the page.
+    Reply with that sentence only, nothing else.
+""")
+
+
+def chunk_context(page: str, chunk: str) -> str:
+    response = EMBED_CLIENT.responses.create(
+        model=CONTEXT_MODEL,
+        instructions=CONTEXT_RULES,
+        input=f"<page>\n{page}\n</page>\n<chunk>\n{chunk}\n</chunk>",
+        max_output_tokens=60,
+        temperature=0)
+    answer = response.output_text.strip()
+    if not answer:
+        return ""
+    return answer.splitlines()[0]
+
+
+def add_context(chunks: list[Chunk], sections: list[tuple[str, str]]) -> list[Chunk]:
+    pages = dict(sections)
+    changed: list[Chunk] = []
+    for chunk in chunks:
+        context = chunk_context(pages[chunk.source], chunk.text)
+        if not context:
+            changed.append(chunk)
+        else:
+            changed.append(Chunk(
+                source=chunk.source,
+                index=chunk.index, 
+                text=f"{context}\n{chunk.text}"))
+    return changed
 
 
 def clean_text(text: str) -> str:

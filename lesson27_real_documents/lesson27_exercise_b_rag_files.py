@@ -7,16 +7,21 @@ from lesson23_exercise_b_search import EMBED_MODEL, embed_texts
 from lesson24_exercise_b_doc_search import ENV_FILE, MAX_CHARS, Chunk
 from lesson26_exercise_a_store import ChunkStore, chunk_id
 from lesson26_exercise_b_rag_db import ask
-from lesson27_exercise_a_loading import empty_pdfs, load_folder, make_doc_chunks
+from lesson27_exercise_a_loading import (
+    add_context,
+    empty_pdfs,
+    load_folder,
+    make_doc_chunks,
+)
 from openai import OpenAI, OpenAIError
 
 DOCS_DIR = Path(__file__).parent / "docs"
 DB_DIR = Path(__file__).parent / "chroma_db"
-COLLECTION = f"files-{EMBED_MODEL}"
+COLLECTION = f"files-{EMBED_MODEL}-ctx"
 
 
-def sync(client: OpenAI, store: ChunkStore, chunks: list[Chunk]) -> tuple[int, int]:
-    missing_chunks = store.missing(chunks)
+def sync(client: OpenAI, store: ChunkStore, chunks: list[Chunk], sections:  list[tuple[str, str]]) -> tuple[int, int]:
+    missing_chunks = add_context(store.missing(chunks), sections)
     embedded = embed_texts(client, [chunk.text for chunk in missing_chunks])
     store.add(missing_chunks, embedded[0])
     return (len(embedded[0]), embedded[1])
@@ -43,7 +48,7 @@ def main() -> None:
     removed = remove_stale(store, chunks)
     try:
         client = OpenAI(timeout=30)
-        synced = sync(client, store, chunks)
+        synced = sync(client, store, chunks, sections)
     except OpenAIError as e:
         print(f"Error: {e}")
         return

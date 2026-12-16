@@ -43,12 +43,13 @@ def main() -> None:
     print("=== RAG test run ===")
     _ = load_dotenv(ENV_FILE)
     cases = load_cases(TEST_FILE)
-    chunks = make_doc_chunks(load_folder(DOCS_DIR), MAX_CHARS)
+    sections = load_folder(DOCS_DIR)
+    chunks = make_doc_chunks(sections, MAX_CHARS)
     store = ChunkStore(DB_DIR, COLLECTION)
     _ = remove_stale(store, chunks)
     try:
         client = OpenAI(timeout=30)
-        _ = sync(client, store, chunks)
+        _ = sync(client, store, chunks, sections)
         results: list[CaseResult] = []
         for case in cases:
             result = run_case(client, store, case)
