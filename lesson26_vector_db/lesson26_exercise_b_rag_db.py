@@ -28,6 +28,7 @@ def sync(client: OpenAI, store: ChunkStore, folder: Path) -> tuple[int, int]:
 
 
 def ask(client: OpenAI, store: ChunkStore, question: str) -> Answer:
+    """Answer question from stored chunks, call model only if good matches left."""
     question_embed = embed_texts(client, [question], QUERY_PREFIX)
     result = store.search(question_embed[0][0], K)
     filtered = filter_results(result, MIN_SCORE)

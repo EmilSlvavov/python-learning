@@ -31,6 +31,7 @@ TEST_FILE = Path(__file__).parent / "test_set.json"
 
 
 def run_case(client: OpenAI, store: ChunkStore, case: TestCase) -> CaseResult:
+    """Run one test question, check both search and answer."""
     vectors, _tokens = embed_texts(client, [case.question], QUERY_PREFIX)
     found = store.search(vectors[0], K)
     hit = retrieval_hit(case, unique_sources(found))
@@ -40,6 +41,7 @@ def run_case(client: OpenAI, store: ChunkStore, case: TestCase) -> CaseResult:
 
 
 def main() -> None:
+    """Sync DB, run all test questions, print results and summary."""
     print("=== RAG test run ===")
     _ = load_dotenv(ENV_FILE)
     cases = load_cases(TEST_FILE)

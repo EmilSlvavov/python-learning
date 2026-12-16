@@ -29,12 +29,14 @@ def chunk_words(text: str, max_words: int, overlap_words: int = 0) -> list[str]:
 
 
 def split_paragraphs(text: str) -> list[str]:
+    """Split text at blank lines, drop empty paragraphs."""
     if not text:
         return []
     return [chunk.strip() for chunk in text.split("\n\n") if chunk.strip()]
 
 
 def pack(pieces: list[str], max_chars: int, sep: str) -> list[str]:
+    """Join small pieces into chunks under max_chars."""
     if max_chars <= 0:
         raise ValueError
     chunked: list[str] = []
@@ -56,6 +58,7 @@ def pack(pieces: list[str], max_chars: int, sep: str) -> list[str]:
 
 
 def chunk_text(text: str, max_chars: int, overlap_words: int = 0) -> list[str]:
+    """Cut text into chunks under max_chars, splitting by paragraph if possible, by word if paragraph too long."""
     paragrapghed = split_paragraphs(text)
     pieces: list[str] = []
     for paragraph in paragrapghed:
@@ -67,6 +70,7 @@ def chunk_text(text: str, max_chars: int, overlap_words: int = 0) -> list[str]:
 
 
 def add_overlap(chunks: list[str], overlap_words: int) -> list[str]:
+    """Put last N words of previous chunk into the next one, because mid sentence cuts."""
     if overlap_words < 0:
         raise  ValueError
     if overlap_words == 0:

@@ -26,6 +26,7 @@ def load_documents(folder: Path) -> dict[str, str]:
 
 
 def make_chunks(source: str, text: str, max_chars: int, overlap_words: int = 0) -> list[Chunk]:
+    """Cut document into chunks that keep source and position."""
     chunked = chunk_text(text, max_chars, overlap_words)
     chunks: list[Chunk] = []
     for i,chunk in enumerate(chunked):

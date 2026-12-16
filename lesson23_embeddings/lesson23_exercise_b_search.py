@@ -38,6 +38,7 @@ class IndexFile(BaseModel):
 
 
 def embed_texts(_client: OpenAI, texts: list[str], prefix: str = DOC_PREFIX) -> tuple[list[Vector], int]:
+    """Turn texts into vectors with local nomic, adding doc prefix for chunks or query prefix for questions."""
     if not texts:
         return ([], 0)
     embedded = EMBED_CLIENT.embeddings.create(model= EMBED_MODEL, input=[prefix + text for text in texts])

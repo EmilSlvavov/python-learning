@@ -21,6 +21,7 @@ COLLECTION = f"files-{EMBED_MODEL}-ctx"
 
 
 def sync(client: OpenAI, store: ChunkStore, chunks: list[Chunk], sections:  list[tuple[str, str]]) -> tuple[int, int]:
+    """Add context to new chunks, embed and store them, return (count, tokens)."""
     missing_chunks = add_context(store.missing(chunks), sections)
     embedded = embed_texts(client, [chunk.text for chunk in missing_chunks])
     store.add(missing_chunks, embedded[0])
@@ -28,6 +29,7 @@ def sync(client: OpenAI, store: ChunkStore, chunks: list[Chunk], sections:  list
 
 
 def remove_stale(store: ChunkStore, chunks: list[Chunk]) -> int:
+    """Delete stored chunks no longer in files, return how many."""
     current = {chunk_id(chunk) for chunk in chunks}
     stored = store.collection.get(include=[])["ids"]
     stale = [stored_id for stored_id in stored if stored_id not in current]
@@ -37,6 +39,7 @@ def remove_stale(store: ChunkStore, chunks: list[Chunk]) -> int:
 
 
 def main() -> None:
+    """Sync docs folder into DB, answer typed questions until 'quit'."""
     print("=== Ask your files (type 'quit' to exit) ===")
     _ = load_dotenv(ENV_FILE)
     sections = load_folder(DOCS_DIR)
