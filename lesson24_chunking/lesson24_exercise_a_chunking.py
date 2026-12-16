@@ -1,5 +1,5 @@
-import math
 from math import ceil
+
 
 def chunk_chars(text: str, size: int, overlap: int = 0) -> list[str]:
     if size <= 0 or overlap < 0 or overlap >= size:
@@ -55,7 +55,7 @@ def pack(pieces: list[str], max_chars: int, sep: str) -> list[str]:
     return chunked
 
 
-def chunk_text(text: str, max_chars: int) -> list[str]:
+def chunk_text(text: str, max_chars: int, overlap_words: int = 0) -> list[str]:
     paragrapghed = split_paragraphs(text)
     pieces: list[str] = []
     for paragraph in paragrapghed:
@@ -63,7 +63,19 @@ def chunk_text(text: str, max_chars: int) -> list[str]:
             pieces.append(paragraph)
             continue
         pieces.extend(pack(paragraph.split(), max_chars, " "))
-    return pack(pieces, max_chars, "\n\n")
+    return add_overlap(pack(pieces, max_chars, "\n\n"), overlap_words)
+
+
+def add_overlap(chunks: list[str], overlap_words: int) -> list[str]:
+    if overlap_words < 0:
+        raise  ValueError
+    if overlap_words == 0:
+        return chunks
+    overlapped: list[str] = chunks[:1]
+    for i,chunk in enumerate(chunks[1:], start=1):
+        over = " ".join(chunks[(i-1)].split()[-overlap_words:]) + " " + chunk
+        overlapped.append(over)
+    return overlapped
 
 
 def estimate_tokens(text: str) -> int:

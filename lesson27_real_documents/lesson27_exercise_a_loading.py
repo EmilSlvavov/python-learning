@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from lesson24_exercise_b_doc_search import Chunk, make_chunks
+from lesson24_exercise_b_doc_search import Chunk, make_chunks, OVERLAP_WORDS
 from pypdf import PdfReader
 
 
@@ -35,5 +35,5 @@ def empty_pdfs(folder: Path) -> list[str]:
 def make_doc_chunks(sections: list[tuple[str, str]], max_chars: int) -> list[Chunk]:
     chunks: list[Chunk] = []
     for section in sections:
-        chunks.extend(make_chunks(section[0], section[1], max_chars))
+        chunks.extend(make_chunks(section[0], section[1], max_chars, OVERLAP_WORDS))
     return chunks

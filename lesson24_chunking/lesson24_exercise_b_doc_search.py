@@ -11,6 +11,7 @@ from pydantic import BaseModel
 ENV_FILE = Path(__file__).parent.parent / ".env"
 DOCS_DIR = Path(__file__).parent / "docs"
 MAX_CHARS = 300
+OVERLAP_WORDS = 20
 
 
 class Chunk(BaseModel):
@@ -24,8 +25,8 @@ def load_documents(folder: Path) -> dict[str, str]:
     return dict(zip((doc.name for doc in documents), (doc.read_text(encoding="utf-8") for doc in documents)))
 
 
-def make_chunks(source: str, text: str, max_chars: int) -> list[Chunk]:
-    chunked = chunk_text(text, max_chars)
+def make_chunks(source: str, text: str, max_chars: int, overlap_words: int = 0) -> list[Chunk]:
+    chunked = chunk_text(text, max_chars, overlap_words)
     chunks: list[Chunk] = []
     for i,chunk in enumerate(chunked):
         chunks.append(Chunk(source=source, index=i, text=chunk))
